@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#070b16;--panel:#0e1628;--panel2:#111d36;--line:#22345c;--text:#eef3ff;--muted:#a9badd;--accent:#38bdf8;--good:#34d399;--bad:#f87171;--warn:#fbbf24}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:196px}
 body{margin:0;font-family:Heebo,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#16305e 0,transparent 60%),radial-gradient(700px 400px at 0 30%,#1b1450 0,transparent 55%),var(--bg);color:var(--text);line-height:1.65}
 a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .skip{position:absolute;top:.6rem;inset-inline-start:1rem;z-index:20;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.5rem 1rem;font-weight:800;transform:translateY(-300%)}
@@ -66,11 +66,12 @@ footer{color:var(--muted);border-top:1px solid var(--line);margin-top:2.5rem;pad
 #count{margin:.5rem 0 0;color:var(--muted);font-size:.92rem;font-weight:700}
 #count:empty{display:none}
 #noresult{padding:1.5rem;text-align:center;color:var(--muted);font-weight:700}
-@media(max-width:820px){.controls{padding:.55rem 0}.controls label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#q{min-height:44px}.chips{margin-top:.5rem;gap:.4rem;justify-content:center}dl{gap:.2rem .6rem}.chip{min-height:40px;padding:.3rem .85rem;font-size:.95rem}#count{margin-top:.35rem}caption{display:block}.hero{grid-template-columns:1fr}.duo,.pair-foot{grid-template-columns:1fr}.dev img{height:220px}
+@media(max-width:820px){.controls{padding:.55rem 0}.controls label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#q{min-height:44px}.chips{margin-top:.5rem;gap:.4rem;justify-content:center}dl{gap:.2rem .6rem}.chip{min-height:44px;padding:.3rem .85rem;font-size:.95rem}#count{margin-top:.35rem}caption{display:block}.hero{grid-template-columns:1fr}.duo,.pair-foot{grid-template-columns:1fr}.dev img{height:220px}
 table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:2px solid var(--line);padding:.5rem 0}td{border:0;padding:.3rem .8rem}td::before{content:attr(data-l)": ";font-weight:800;color:#cfe2ff}}
 @media(min-width:640px) and (max-width:820px){.hero{grid-template-columns:1.2fr .8fr}.duo{grid-template-columns:1fr 1fr}.pair-foot{grid-template-columns:1fr 1fr 1fr}.dev img{height:230px}table{display:table}thead{display:table-header-group}tbody{display:table-row-group}tr{display:table-row;padding:0}td{display:table-cell;padding:.65rem .7rem;border-bottom:1px solid var(--line)}td::before{content:none}caption{display:table-caption}}
-@media(min-width:821px){#main{scroll-margin-top:138px}.controls{display:grid;grid-template-columns:minmax(300px,440px) 1fr;column-gap:1.2rem;align-items:center;padding:.7rem 0}.controls label{grid-column:1;margin:0 0 .3rem}#q{grid-column:1}.chips{grid-column:2;grid-row:1/span 2;margin-top:0;align-content:center}#count{grid-column:1/-1}}
-@media(max-height:480px){.controls{position:static}}
+@media(min-width:821px){html{scroll-padding-top:150px}#main{scroll-margin-top:138px}.controls{display:grid;grid-template-columns:minmax(300px,440px) 1fr;column-gap:1.2rem;align-items:center;padding:.7rem 0}.controls label{grid-column:1;margin:0 0 .3rem}#q{grid-column:1}.chips{grid-column:2;grid-row:1/span 2;margin-top:0;align-content:center}#count{grid-column:1/-1}}
+@media(max-height:480px){.controls{position:static}html{scroll-padding-top:0}}
+@media(forced-colors:active){.led{forced-color-adjust:none}.chip[aria-pressed="true"]{outline:3px solid Highlight;outline-offset:-3px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.controls,.skip{display:none!important}body{background:#fff;color:#111}.pair,.dev,.note,table,.stats span{background:#fff;border-color:#bbb}.hero p,.sub,dd,ul,.pair-foot p,footer,.dev figcaption,.note,.note ul{color:#333}dt,.pair-foot h5,.role{color:#111}.plus{color:#067647}.minus{color:#b42318}.dev figure{background:#fff}.dev figcaption{background:#eee}th{background:#e8eef7}td::before{color:#111}.badge,.tag{background:#eee;color:#111;border-color:#bbb}a{color:#0645ad}.led{print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero img{width:320px}.dev img{height:180px}.pair.hidden,#compare.hidden{display:block!important}#compare tbody tr.hidden{display:table-row!important}.dev,tr,figure{break-inside:avoid}h2,h3{break-after:avoid}}
 @media print and (max-width:820px){#compare tbody tr.hidden{display:block!important}}
@@ -91,7 +92,7 @@ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:2px so
 
 <div class="controls">
 <label for="q">חיפוש דגם, תקן או תכונה</label>
-<input id="q" type="search" enterkeyhint="search" placeholder="לדוגמה: WiFi 7, ממ״ד, Be Spot, 2.5 ג׳יגה…" autocomplete="off">
+<input id="q" type="search" enterkeyhint="search" placeholder="לדוגמה: WiFi 7, ממ״ד, Be Spot…" autocomplete="off">
 <div class="chips" role="group" aria-label="סינון לפי קטגוריה">
 <button type="button" class="chip" data-f="all" aria-pressed="true">הכול</button>
 <button type="button" class="chip" data-f="copper" aria-pressed="false">נחושת</button>
@@ -173,7 +174,7 @@ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:2px so
 </article>
 
 
-<article class="pair" data-cat="copper fiber wifi5 wifi6 wifi7" data-search="boost fiber בוסט פייבר בוסט נחושת מתאמים קווי ממ״ד rj11 sfp נקודת wifi נוספת">
+<article class="pair" data-cat="copper fiber wifi5 wifi6 wifi7" data-search="boost fiber בוסט פייבר בוסט נחושת מתאמים קווי ממ״ד rj11 sfp נקודת wifi נוספת wifi5 wifi6">
 <div class="pair-head"><h3>Boost Fiber ו־Boost על נחושת — נקודת Wi-Fi נוספת בחיבור קווי</h3><span class="badge">סיבים וגם נחושת · מתאמי RJ11</span></div>
 <div class="duo">
 <section class="dev">
@@ -224,7 +225,7 @@ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:2px so
 <dl><dt>תקן Wi-Fi</dt><dd>WiFi 7</dd>
 <dt>רשת</dt><dd>שם וסיסמה זהים לנתב, בלי רשת נפרדת</dd>
 <dt>צימוד</dt><dd>כבל רשת בין הפורטים הצהובים של המגדיל והנתב</dd>
-<dt>מיקום</dt><dd>כלי המלצת מיקום באפליקציית בזק (אנדרואיד נתמך)</dd></dl>
+<dt>מיקום</dt><dd>כלי המלצת מיקום באפליקציית בזק (נתמך באנדרואיד)</dd></dl>
 <p><span class="plus">יתרונות:</span></p><ul><li>שומר על WiFi 7 גם בחדרים מרוחקים ובממ״ד.</li><li>צימוד פשוט בכבל, בלי הגדרות.</li></ul>
 <p><span class="minus">חסרונות:</span></p><ul><li>בזק לא מפרסמת מהירות רשמית ליחידה — הביצועים תלויים במרחק מהנתב ובמכשיר הקצה.</li></ul>
 </section>
@@ -306,7 +307,7 @@ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:2px so
 <thead><tr><th scope="col">דגם</th><th scope="col">סוג</th><th scope="col">תקן Wi-Fi</th><th scope="col">מהירות מרבית</th><th scope="col">מתאים ל</th></tr></thead>
 <tbody>
 <tr data-cat="copper fiber wifi5"><td data-l="דגם"><bdi>Be</bdi></td><td data-l="סוג">נתב נחושת · סיבים עם מתאם SFP</td><td data-l="תקן">WiFi 5</td><td data-l="מהירות">עד 100 מגה בנחושת · עד 1000 מגה בסיבים עם מתאם SFP</td><td data-l="מתאים ל">בית בלי סיבים</td></tr>
-<tr data-cat="copper wifi5" data-search="נחושת"><td data-l="דגם"><bdi>Be Mesh</bdi></td><td data-l="סוג">מגדיל</td><td data-l="תקן">WiFi 5</td><td data-l="מהירות">300 מגה אלחוטי / 600 מגה קווי</td><td data-l="מתאים ל">נתב Be</td></tr>
+<tr data-cat="copper fiber wifi5" data-search="נחושת"><td data-l="דגם"><bdi>Be Mesh</bdi></td><td data-l="סוג">מגדיל</td><td data-l="תקן">WiFi 5</td><td data-l="מהירות">300 מגה אלחוטי / 600 מגה קווי</td><td data-l="מתאים ל">נתב Be</td></tr>
 <tr data-cat="fiber wifi6"><td data-l="דגם"><bdi>Be Fiber</bdi></td><td data-l="סוג">נתב סיבים</td><td data-l="תקן">WiFi 6</td><td data-l="מהירות">עד 2.5 ג׳יגה (בפועל כ־2.25)</td><td data-l="מתאים ל">רוב בתי הסיבים</td></tr>
 <tr data-cat="fiber wifi6"><td data-l="דגם"><bdi>Mesh Fiber</bdi></td><td data-l="סוג">מגדיל</td><td data-l="תקן">WiFi 6</td><td data-l="מהירות">עד כ־1 ג׳יגה</td><td data-l="מתאים ל">Be Fiber</td></tr>
 <tr data-cat="copper fiber wifi5 wifi6 wifi7" data-search="wifi נקודת גישה אלחוטי בוסט"><td data-l="דגם"><bdi>Boost Fiber / Boost נחושת</bdi></td><td data-l="סוג">זוג מתאמי SFP עם כניסת RJ11 — אחד בנתב, אחד במגדיל</td><td data-l="תקן">לפי המגדיל</td><td data-l="מהירות">עד 1 ג׳יגה קווי · עד 900 מגה אלחוטי (בסיבים)</td><td data-l="מתאים ל">ממ״ד וחדר מרוחק, בסיבים וגם בנחושת</td></tr>
@@ -315,7 +316,7 @@ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:2px so
 <tr data-cat="fiber wifi7"><td data-l="דגם"><bdi>Be Multi Fiber</bdi></td><td data-l="סוג">נתב סיבים</td><td data-l="תקן">WiFi 7</td><td data-l="מהירות">עד 5 ג׳יגה, קווי 10G</td><td data-l="מתאים ל">משתמשים כבדים</td></tr>
 <tr data-cat="fiber wifi7"><td data-l="דגם"><bdi>Mesh Multi Fiber</bdi></td><td data-l="סוג">מגדיל</td><td data-l="תקן">WiFi 7</td><td data-l="מהירות">3.2 ג׳יגה אלחוטי / 8.2 ג׳יגה קווי</td><td data-l="מתאים ל">Be Multi Fiber</td></tr>
 <tr data-cat="legacy copper wifi5" data-search="נחושת טלפון"><td data-l="דגם"><bdi>Be Spot</bdi></td><td data-l="סוג">מגדיל קווי־טלפון</td><td data-l="תקן">WiFi 5</td><td data-l="מהירות">עד 400 מגה</td><td data-l="מתאים ל">חדר בלי קליטה</td></tr>
-<tr data-cat="legacy fiber wifi6"><td data-l="דגם"><bdi>Be Spot 2</bdi></td><td data-l="סוג">מגדיל קווי־טלפון</td><td data-l="תקן">WiFi 6</td><td data-l="מהירות">עד 1 ג׳יגה</td><td data-l="מתאים ל">סיבים + חדר בעייתי</td></tr>
+<tr data-cat="legacy copper fiber wifi6"><td data-l="דגם"><bdi>Be Spot 2</bdi></td><td data-l="סוג">מגדיל קווי־טלפון</td><td data-l="תקן">WiFi 6</td><td data-l="מהירות">עד 1 ג׳יגה</td><td data-l="מתאים ל">סיבים + חדר בעייתי</td></tr>
 </tbody>
 </table>
 </section>
@@ -351,8 +352,8 @@ var q=document.getElementById('q'),chips=[].slice.call(document.querySelectorAll
 cards=[].slice.call(document.querySelectorAll('.pair')),
 rows=[].slice.call(document.querySelectorAll('#compare tbody tr')),
 compare=document.getElementById('compare'),count=document.getElementById('count'),filter='all';
-function norm(t){return t.toLowerCase().replace(/ו{1,2}יי?[\s\-\u05be]?פיי?/g,'wifi').replace(/פייבר/g,'fiber').replace(/מולטי/g,'multi').replace(/ספוט/g,'spot').replace(/ראוטר(ים)?|router/g,'נתב').replace(/רפיטר|extender|repeater/g,'מגדיל').replace(/מגדילים/g,'מגדיל').replace(/מגדילי/g,'מגדיל').replace(/הטווח/g,'טווח').replace(/מגדיל טווח/g,'מגדיל').replace(/נתבים/g,'נתב').replace(/נתבי/g,'נתב').replace(/נורות/g,'נורה').replace(/נורת/g,'נורה').replace(/אלחוטי(ת|ים)?/g,'wifi').replace(/אינטרנט/g,'נתב').replace(/copper/g,'נחושת').replace(/בזק|bezeq/g,'נתב').replace(/[\u05f3\u05f4'"\u2019\u201d\-\u05be(),:;!?\/\\]/g,'').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ').replace(/\s+/g,' ')}
-function hay(el){if(!el._h)el._h=norm((el.dataset.search||'')+' '+el.textContent+' מהירות');return el._h}
+function norm(t){return t.toLowerCase().replace(/ו{1,2}יי?[\s\-\u05be]?פיי?/g,'wifi').replace(/פייבר/g,'fiber').replace(/מולטי/g,'multi').replace(/ספוט/g,'spot').replace(/ראוטר(ים)?|router/g,'נתב').replace(/רפיטר|extender|repeater/g,'מגדיל').replace(/מגדילים/g,'מגדיל').replace(/מגדילי/g,'מגדיל').replace(/הטווח/g,'טווח').replace(/מגדיל טווח/g,'מגדיל').replace(/נתבים/g,'נתב').replace(/נתבי/g,'נתב').replace(/נורות/g,'נורה').replace(/נורת/g,'נורה').replace(/חיווי/g,'נורה').replace(/(^| )לד(ים)?(?= |$)/g,'$1נורה').replace(/\bleds?\b/g,'נורה').replace(/(^| )מש(?= |$)/g,'$1mesh').replace(/אתחול|איפוס|ריסט/g,'אתחל').replace(/תקלה/g,'תקלות').replace(/הגנה/g,'הגנת').replace(/יציא[הת]/g,'יציאות').replace(/כניס[הת]/g,'כניסות').replace(/כבלים/g,'כבל').replace(/שקעים/g,'שקע').replace(/מחיר|עלות|עולה|עולות/g,'שכירות').replace(/השכירות/g,'שכירות').replace(/המהירות/g,'מהירות').replace(/הסיבים/g,'סיבים').replace(/הנחושת/g,'נחושת').replace(/לממ״ד|לממד/g,'ממ״ד').replace(/אלחוטי(ת|ים)?/g,'wifi').replace(/אינטרנט/g,'נתב').replace(/copper/g,'נחושת').replace(/בזק|bezeq/g,'נתב').replace(/[\u05f3\u05f4'"\u2019\u201d\-\u05be(),:;!?\/\\]/g,'').replace(/wifi\s?([567])/g,'wifi$1').replace(/([256])\s?ghz/g,'$1ghz').replace(/(^| )(איך|איזה|איזו|האם|למה|איפה|כמה|מה|של|את|על|עם|לי|זה|זו|יש)(?= |$)/g,'$1').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ').replace(/\s+/g,' ')}
+function hay(el){if(!el._h)el._h=norm((el.dataset.search||'')+' '+el.textContent+' מהירות דגם');return el._h}
 function match(el,terms){
  if(filter!=='all'&&(el.dataset.cat||'').split(' ').indexOf(filter)<0)return false;
  var h=hay(el),compact=h.replace(/ /g,'');
@@ -364,12 +365,12 @@ function apply(){
  rows.forEach(function(r){var ok=match(r,terms);r.classList.toggle('hidden',!ok);if(ok)shownRows++});
  compare.classList.toggle('hidden',shownRows===0);
  document.getElementById('noresult').classList.toggle('hidden',shown>0||shownRows>0);
- count.textContent=(filter==='all'&&!terms.length)?'':shown===0?'לא נמצאו כרטיסים מתאימים':shown===1?'מוצג כרטיס אחד מתוך '+cards.length:'מוצגים '+shown+' כרטיסים מתוך '+cards.length;
+ count.textContent=(filter==='all'&&!terms.length)?'':shown===0?(shownRows>0?'לא נמצאו כרטיסים, אבל יש תוצאות בטבלת ההשוואה':'לא נמצאו כרטיסים מתאימים'):shown===1?'מוצג כרטיס אחד מתוך '+cards.length:'מוצגים '+shown+' כרטיסים מתוך '+cards.length;
 }
 var controls=document.querySelector('.controls'),hero=document.querySelector('.hero'),prevQ='';
 function jumpIfStuck(){var natural=hero.offsetTop+hero.offsetHeight+controls.parentNode.offsetTop;if(window.scrollY>natural+8)window.scrollTo(0,natural)}
 q.addEventListener('input',function(){var was=prevQ;prevQ=q.value;apply();if(!was&&q.value)jumpIfStuck()});
-q.addEventListener('search',apply);
+q.addEventListener('search',function(){prevQ=q.value;apply()});
 q.addEventListener('keydown',function(e){if(e.key==='Escape'&&q.value){q.value='';prevQ='';apply()}});
 chips.forEach(function(ch){ch.addEventListener('click',function(){
  var next=(filter===ch.dataset.f&&ch.dataset.f!=='all')?'all':ch.dataset.f;
